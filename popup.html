@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Auto-Bridge</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      width: 280px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #111216;
+      color: #f4f4f5;
+      font-size: 13px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #a1a1aa;
+      font-size: 12px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #2e3038;
+      background: #1a1c23;
+      color: #f4f4f5;
+      font-size: 13px;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #60a5fa;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .row span {
+      color: #e4e4e7;
+    }
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #3b82f6;
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    button {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    #saveBtn {
+      background: #2563eb;
+      color: #fff;
+    }
+    #saveBtn:hover { background: #1d4ed8; }
+    #activateBtn {
+      background: #27272a;
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
+    }
+    #activateBtn:hover { background: #3f3f46; }
+    #status {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 12px;
+      color: #86efac;
+    }
+    #status.warn { color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <h1><span class="dot"></span>Gemini Auto-Bridge</h1>
+
+  <div class="field">
+    <label for="connectorName">连接器名称（与 Gemini 中一致，不含 @）</label>
+    <input id="connectorName" type="text" placeholder="例如 GemBridge" />
+  </div>
+
+  <div class="row">
+    <span>新对话自动启用</span>
+    <input id="enabled" type="checkbox" />
+  </div>
+
+  <div class="row">
+    <span>自动切换「任务」模式</span>
+    <input id="autoTaskMode" type="checkbox" />
+  </div>
+
+  <div class="row">
+    <span>自动允许授权弹窗</span>
+    <input id="autoApprove" type="checkbox" />
+  </div>
+
+  <div class="row">
+    <span>显示右下角状态提示</span>
+    <input id="showToast" type="checkbox" />
+  </div>
+
+  <div class="actions">
+    <button id="saveBtn">保存设置</button>
+    <button id="activateBtn">立即挂载</button>
+  </div>
+
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

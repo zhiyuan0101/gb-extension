@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Auto-Bridge",
+  "version": "1.2.0",
+  "description": "在 Gemini 网页版新对话中自动切换任务模式、挂载自定义 MCP 连接器（如 GemBridge），并可自动允许工具授权确认弹窗。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*"
+  ],
+  "action": {
+    "default_title": "Gemini Auto-Bridge",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
